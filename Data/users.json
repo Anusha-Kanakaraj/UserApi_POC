@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1, 
+        "name":"Anusha",
+        "email": "kanushaneela@gmail.com",
+        "status": true
+    },
+    {
+        "id": 2, 
+        "name":"Raghu",
+        "email": "raghu@gmail.com",
+        "status": true
+    },
+    {
+        "id": 3, 
+        "name":"Sushmitha",
+        "email": "Sushmitha@gmail.com",
+        "status" : true
+    },    
+    {
+        "id": 4, 
+        "name":"Amal",
+        "email": "amalk@gmail.com",
+        "status" : true
+    },
+    {
+        "id": 5, 
+        "name":"Arun",
+        "email": "arunb@gmail.com",
+        "status" : true
+    }
+]
