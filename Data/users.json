@@ -1,32 +1,107 @@
 [
-    {
-        "id": 1, 
-        "name":"Anusha",
-        "email": "kanushaneela@gmail.com",
-        "status": true
-    },
-    {
-        "id": 2, 
-        "name":"Raghu",
-        "email": "raghu@gmail.com",
-        "status": true
-    },
-    {
-        "id": 3, 
-        "name":"Sushmitha",
-        "email": "Sushmitha@gmail.com",
-        "status" : true
-    },    
-    {
-        "id": 4, 
-        "name":"Amal",
-        "email": "amalk@gmail.com",
-        "status" : true
-    },
-    {
-        "id": 5, 
-        "name":"Arun",
-        "email": "arunb@gmail.com",
-        "status" : true
-    }
+  {
+    "id": 1,
+    "firstName": "Anusha",
+    "lastName": "Kanakaraj",
+    "email": "kanushaneela@gmail.com",
+    "status": true,
+    "phone": "9080225685",
+    "alternatePhone": "",
+    "dob": "1995-05-20T00:00:00",
+    "city": "Hosur",
+    "state": "Tamil Nadu",
+    "pincode": "635109",
+    "CreateOnDateTime": "0001-01-01T00:00:00",
+    "ModifiedOndateTime": "0001-01-01T00:00:00"
+  },
+  {
+    "id": 2,
+    "firstName": "Raghu",
+    "lastName": "N",
+    "email": "raghu@gmail.com",
+    "status": true,
+    "phone": "9570225665",
+    "alternatePhone": "",
+    "dob": "0001-01-01T00:00:00",
+    "city": "Hosur",
+    "state": "Tamil Nadu",
+    "pincode": "635109",
+    "CreateOnDateTime": "0001-01-01T00:00:00",
+    "ModifiedOndateTime": "0001-01-01T00:00:00"
+  },
+  {
+    "id": 3,
+    "firstName": "Sushmitha",
+    "lastName": "Kanakaraj",
+    "email": "Sushmitha@gmail.com",
+    "status": true,
+    "phone": "9080543685",
+    "alternatePhone": "",
+    "dob": "0001-01-01T00:00:00",
+    "city": "Hosur",
+    "state": "Tamil Nadu",
+    "pincode": "635109",
+    "CreateOnDateTime": "0001-01-01T00:00:00",
+    "ModifiedOndateTime": "0001-01-01T00:00:00"
+  },
+  {
+    "id": 4,
+    "firstName": "Amal",
+    "lastName": "K",
+    "email": "amalk@gmail.com",
+    "status": true,
+    "phone": "7880225685",
+    "alternatePhone": "",
+    "dob": "0001-01-01T00:00:00",
+    "city": "Hosur",
+    "state": "Tamil Nadu",
+    "pincode": "635109",
+    "CreateOnDateTime": "0001-01-01T00:00:00",
+    "ModifiedOndateTime": "0001-01-01T00:00:00"
+  },
+  {
+    "id": 5,
+    "firstName": "Arun",
+    "lastName": "B",
+    "email": "arunb@gmail.com",
+    "status": true,
+    "phone": "9085675685",
+    "alternatePhone": "",
+    "dob": "0001-01-01T00:00:00",
+    "city": "Hosur",
+    "state": "Tamil Nadu",
+    "pincode": "635109",
+    "CreateOnDateTime": "0001-01-01T00:00:00",
+    "ModifiedOndateTime": "0001-01-01T00:00:00"
+  },
+  {
+    "id": 6,
+    "firstName": "Ganavi",
+    "lastName": "S",
+    "email": "ganu@gmail.com",
+    "status": true,
+    "phone": "7865456789",
+    "alternatePhone": "9856456789",
+    "dob": "2000-03-27T08:39:54.417Z",
+    "city": "hpsur",
+    "state": "Tamil Nadu",
+    "pincode": "908765",
+    "CreateOnDateTime": "2026-03-27T08:39:54.417Z",
+    "ModifiedOndateTime": "2026-03-27T08:39:54.417Z"
+  },
+  {
+    "id": 8,
+    "firstName": "yashu",
+    "lastName": "s",
+    "email": "yashu@gmail.com",
+    "status": true,
+    "phone": "8976543456",
+    "alternatePhone": "",
+    "dob": "2000-03-27T08:55:18.833Z",
+    "city": "string",
+    "state": "Tamil Nadu",
+    "pincode": "789654",
+    "CreateOnDateTime": "2026-03-27T14:26:44.0253277+05:30",
+    "ModifiedOndateTime": "0001-01-01T00:00:00"
+  }
 ]
