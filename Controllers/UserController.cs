@@ -12,12 +12,17 @@ namespace UserApi.Controllers
     {
         private readonly IUserService _userService;
         private readonly IMapper _mapper;
-        public UserController(IUserService userService,IMapper mapper)
+
+        public UserController(IUserService userService, IMapper mapper)
         {
             _userService = userService;
             _mapper = mapper;
         }
+
         [HttpGet("GetUsers")]
+        ///<summary>
+        ///Retrieves all users.
+        ///</summary>
         public ActionResult<IEnumerable<User>> GetUsers()
         {
             try
@@ -25,31 +30,38 @@ namespace UserApi.Controllers
                 var users = _userService.GetUsers();
                 return Ok(users);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                return StatusCode(500,$"Internal Server Error - {ex.Message}");
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Internal Server Error" });
             }
-            
         }
+
         [HttpGet("GetuserByid/{id}")]
-        public ActionResult<User>GetUserById(int id)
+        ///<summary>
+        ///Retrieves a user by ID.
+        ///</summary>        
+        public ActionResult<User> GetUserById(int id)
         {
             try
             {
                 var user = _userService.GetUserById(id);
-                if(user == null)
+                if (user == null)
                 {
                     return NotFound();
                 }
                 return Ok(user);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                return StatusCode(500,$"Internal Server Error - {ex.Message}");
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Internal Server Error" });
             }
-            
+
         }
+
         [HttpPost("AddUser")]
+        ///<summary>
+        ///Creates a new user.
+        ///</summary>
         public ActionResult AddUser(CreateUserDto dto)
         {
             if (!ModelState.IsValid)
@@ -65,11 +77,18 @@ namespace UserApi.Controllers
                 data = result.Data
             });
         }
+
         [HttpPut("{id}")]
+        ///<summary>
+        ///Updates an existing user.
+        ///</summary>
+        ///<param name="id">User ID</param>
         public IActionResult UpdateUser(int id, UpdateUserDto dto)
         {
-             if (!ModelState.IsValid)
+            if (!ModelState.IsValid)
+            {
                 return BadRequest(ModelState);
+            }
 
             var user = _mapper.Map<User>(dto);
             var result = _userService.UpdateUser(id, user);
@@ -79,8 +98,7 @@ namespace UserApi.Controllers
                 statusMessage = result.StatusMessage,
                 data = result.Data
             });
-            
-            
+
         }
     }
 }

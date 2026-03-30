@@ -76,18 +76,18 @@
   },
   {
     "id": 6,
-    "firstName": "Ganavi",
+    "firstName": "Gaanavi",
     "lastName": "S",
     "email": "ganu@gmail.com",
     "status": true,
-    "phone": "7865456789",
-    "alternatePhone": "9856456789",
-    "dob": "2000-03-27T08:39:54.417Z",
-    "city": "hpsur",
+    "phone": "6545678987",
+    "alternatePhone": "4543234567",
+    "dob": "2000-03-30T12:55:02.042Z",
+    "city": "hosur",
     "state": "Tamil Nadu",
     "pincode": "908765",
     "CreateOnDateTime": "2026-03-27T08:39:54.417Z",
-    "ModifiedOndateTime": "2026-03-27T08:39:54.417Z"
+    "ModifiedOndateTime": "2026-03-30T18:27:38.7992652+05:30"
   },
   {
     "id": 8,

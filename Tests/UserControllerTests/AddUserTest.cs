@@ -12,6 +12,7 @@ public class AddUserTest
     private readonly Mock<IUserService> _mockService;
     private readonly IMapper _mapper;
     private readonly UserController _controller;
+
     public AddUserTest()
     {
          _mockService = new Mock<IUserService>();
@@ -23,6 +24,7 @@ public class AddUserTest
        
         _controller = new UserController(_mockService.Object, _mapper);
     }
+
     [Fact]
     public void AddUser_Should_ReturnOk_When_Valid()
     {
@@ -101,6 +103,7 @@ public class AddUserTest
         var returnedUser = Assert.IsType<User>(responseBody.data);
         Assert.Equal(user.id, returnedUser.id);
     }
+
     [Fact]
     public void AddUser_Should_Throw_When_User_DoesNot_Exists()
     {
@@ -125,8 +128,5 @@ public class AddUserTest
         _mockService.Verify(s => s.AddUser(It.IsAny<User>()), Times.Once);
 
     }
-
-    
-
 
 }

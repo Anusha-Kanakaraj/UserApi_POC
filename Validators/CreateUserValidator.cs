@@ -2,7 +2,7 @@ using FluentValidation;
 using UserApi.Constants;
 using UserApi.DTOs;
 using UserApi.Models;
-
+using UsersAPI.Resources;
 namespace UserApi.Validators
 {
     public class CreateUserValidator : AbstractValidator<CreateUserDto>
@@ -11,12 +11,12 @@ namespace UserApi.Validators
         {          
 
             RuleFor(x => x.firstName)
-            .NotEmpty().WithMessage(ValidationMessages.firstNameRequired)
-            .Matches(RegexConstants.AlphabetsOnly).WithMessage(ValidationMessages.firstNameInvalid)
+            .NotEmpty().WithMessage(ValidationMessages.FirstNameRequired)
+            .Matches(RegexConstants.AlphabetsOnly).WithMessage(ValidationMessages.FirstNameInvalid)
             .MaximumLength(100);
 
              RuleFor(x => x.lastName)
-            .Matches(RegexConstants.AlphabetsOnly).WithMessage(ValidationMessages.lastNameInvalid)
+            .Matches(RegexConstants.AlphabetsOnly).WithMessage(ValidationMessages.LastNameInvalid)
             .MaximumLength(100)
             .When(x => !string.IsNullOrWhiteSpace(x.lastName));
 
@@ -26,7 +26,7 @@ namespace UserApi.Validators
 
             RuleFor(x => x.dob)
             .NotEmpty().WithMessage(ValidationMessages.DOBRequired)
-            .Must(dob => dob <= DateTime.Now.AddYears(-18))
+            .Must(dob => dob <= DateTime.Now.AddYears(Convert.ToInt32(ValidationMessages.MinimumAge)))
             .WithMessage(ValidationMessages.DOBInvalid)
             .LessThan(DateTime.Now).WithMessage(ValidationMessages.DOBPast);           
 

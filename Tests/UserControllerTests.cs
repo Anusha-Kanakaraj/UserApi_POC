@@ -16,13 +16,7 @@ namespace UserApi.Tests
         private readonly IMapper _mapper;
         private readonly UserController _controller;
         public UserControllerTests()
-        {
-            // _userFaker = new Faker<User>()
-            // .RuleFor(u => u.id, f => f.Random.Int(1, 1000))
-            // .RuleFor(u => u.firstName, f => f.Name.FirstName())
-            // .RuleFor(u => u.email, (f, u) => f.Internet.Email(u.firstName))
-            // .RuleFor(u => u.status, f => f.Random.Bool())
-            // .RuleFor(u => u.lastName, f => f.Name.FirstName());
+        {          
 
             var config = new MapperConfiguration(cfg =>
             {
@@ -62,24 +56,18 @@ namespace UserApi.Tests
             Assert.Null(result);
         }
 
-        // Using mock 
+        /// Using mock 
         [Fact]
         public void Get_ShouldCallService_Once()
         {
             List<User> _fakeUsers = UserFaker.GetUserFaker().Generate(5);
             _mockService.Setup(s=>s.GetUsers()).Returns(_fakeUsers);
-            //_mockService.Setup(s=>s.GetUsers()).Returns(new List<User>());
             _controller.GetUsers();
             _mockService.Verify(s=>s.GetUsers(), Times.Once);
         }
         [Fact]
         public void GetUser_ShouldReturnOk_WithUsers()
-        {
-            // var users = new List<User>
-            // {
-            //     new User {id=1, name = "Anusha" , email = "kanushaneela@gmail.com", status = true}
-            // };
-            //  _mockService.Setup(s =>s.GetUsers()).Returns(users);
+        {           
 
             List<User> _fakeUsers = UserFaker.GetUserFaker().Generate(1);
             _mockService.Setup(s =>s.GetUsers()).Returns(_fakeUsers);
@@ -89,6 +77,7 @@ namespace UserApi.Tests
             var data = Assert.IsType<List<User>>(okResult.Value);
             Assert.Single(data);
         }
+
         [Fact]
         public void GetUser_ShouldReturnEmptyList()
         {
@@ -99,6 +88,7 @@ namespace UserApi.Tests
             var data = Assert.IsType<List<User>>(okResult.Value);
             Assert.Empty(data);
         }
+
         [Fact]
         public void GetUser_ShouldReturnCorrectCount()
         {
@@ -109,6 +99,7 @@ namespace UserApi.Tests
             var data = Assert.IsType<List<User>>(okResult.Value);
             Assert.Equal(10,data.Count);
         }
+
         [Fact]
         public void GetUser_ShouldHandleException()
         {
@@ -118,6 +109,7 @@ namespace UserApi.Tests
              Assert.Equal(500, statusCodeResult.StatusCode);
              Assert.Equal("Internal Server Error - Error", statusCodeResult.Value);
         }
+
         [Fact]
         public void GetUserById_ShouldCallService_Once()
         {
@@ -125,10 +117,10 @@ namespace UserApi.Tests
             _controller.GetUserById(1);
             _mockService.Verify(s=>s.GetUserById(1), Times.Once);
         }
+
         [Fact]
         public void GetUserById_ShouldReturnUser_FromMock()
         {
-            // var fakeUser = new User{ id = 1, name = "Anusha", email = "kanushaneela@gmail.com", status = true};
             var specialUser = UserFaker.GetUserFaker().Clone()
             .RuleFor(u => u.id, _ => 1)
             .RuleFor(u => u.firstName, _ => "Anusha");
@@ -138,6 +130,7 @@ namespace UserApi.Tests
             var data = Assert.IsType<User>(okResult.Value);
             Assert.Equal("Anusha",data.firstName);
         }
+
         [Fact]
         public void GetById_ShouldReturnNotFound()
         {
@@ -145,6 +138,7 @@ namespace UserApi.Tests
              var result = _controller.GetUserById(99);
              Assert.IsType<NotFoundResult>(result.Result);
         }
+
         [Fact]
         public void GetById_NegativeId_ShouldReturnNotFound()
         {
@@ -152,6 +146,7 @@ namespace UserApi.Tests
              var result = _controller.GetUserById(-1);
              Assert.IsType<NotFoundResult>(result.Result);   
         }
+
         [Fact]  
         public void GetUserById_ShouldHandleException()
         {
@@ -160,12 +155,7 @@ namespace UserApi.Tests
              var statusCodeResult = Assert.IsType<ObjectResult>(result.Result);
              Assert.Equal(500, statusCodeResult.StatusCode);
              Assert.Equal("Internal Server Error - Error", statusCodeResult.Value);
-        }
+        }    
 
-        //Tests for AddUser()
-
-
-
-    
     }
 }

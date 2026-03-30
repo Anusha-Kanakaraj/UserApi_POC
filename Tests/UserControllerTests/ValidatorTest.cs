@@ -12,6 +12,7 @@ public class ValidatorTest
     {
         _createUserValidator = new CreateUserValidator();
     }
+
     [Fact]
     public void Validate_FirstName_LastName_IsInValid()
     {
@@ -31,6 +32,7 @@ public class ValidatorTest
         var result = _createUserValidator.TestValidate(fakeUser);
         result.ShouldNotHaveAnyValidationErrors();
     }
+
     [Fact]
     public void Should_have_Error_When_Email_Is_Invalid()
     {
@@ -38,8 +40,8 @@ public class ValidatorTest
         fakeUser.email = "anu.com";
         var result = _createUserValidator.TestValidate(fakeUser);
         result.ShouldHaveValidationErrorFor(x =>x.email);
-
     }
+
     [Fact]
     public void Should_Show_Error_When_Phone_And_AlternatePhone_Are_Same()
     {
@@ -50,6 +52,7 @@ public class ValidatorTest
         result.ShouldHaveValidationErrorFor(x =>x.alternatePhone);
 
     }
+
     [Fact]
     public void Should_Show_Error_When_DOB_Is_In_Future()
     {
@@ -58,6 +61,7 @@ public class ValidatorTest
         var result = _createUserValidator.TestValidate(fakeUser);
         result.ShouldHaveValidationErrorFor(x =>x.dob);
     }
+
     [Fact]
     public void Should_Show_Error_When_Phone_And_AlternatePhone_Are_InValid()
     {
@@ -67,7 +71,6 @@ public class ValidatorTest
         var result = _createUserValidator.TestValidate(fakeUser);
         result.ShouldHaveValidationErrorFor(x =>x.alternatePhone);
         result.ShouldHaveValidationErrorFor(x =>x.phone);
-
     }
 
 

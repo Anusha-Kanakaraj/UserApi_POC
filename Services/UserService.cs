@@ -8,6 +8,7 @@ namespace UserApi.Services
     public class UserService : IUserService
     {
         private readonly string _filePath = Path.Combine(Directory.GetCurrentDirectory(),"Data","users.json");
+
         public List<User> GetUsers()
         {
             try
@@ -24,9 +25,9 @@ namespace UserApi.Services
             {
                 Console.WriteLine($"Error: {ex.Message}");
                 return new List<User>();
-            }
-           
+            }           
         }
+
         public User? GetUserById(int id)
         {
             try
@@ -41,6 +42,7 @@ namespace UserApi.Services
                 return null;              
             }
         }
+
         public ServiceResponse AddUser(User user)
         {
             var response = new ServiceResponse();
