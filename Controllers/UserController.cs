@@ -64,8 +64,10 @@ namespace UserApi.Controllers
         ///</summary>
         public ActionResult AddUser(CreateUserDto dto)
         {
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid) 
+            {
                 return BadRequest(ModelState);
+            }                
 
             var user = _mapper.Map<User>(dto);
             var result = _userService.AddUser(user);

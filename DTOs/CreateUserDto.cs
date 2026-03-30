@@ -13,7 +13,6 @@ namespace UserApi.DTOs
         public string? city {get;set;}
         public string? state {get;set;}
         public string? pincode {get;set;}
-        // public DateTime CreateOnDateTime{get;set;}
-        // public DateTime ModifiedOndateTime{get;set;}
+        
     }
 }
