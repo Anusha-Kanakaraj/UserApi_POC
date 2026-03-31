@@ -1,4 +1,6 @@
+using AutoMapper;
 using System.Text.Json;
+using UserApi.DTOs;
 using UserApi.Interfaces;
 using UserApi.Models;
 using Xunit.Sdk;
@@ -8,8 +10,13 @@ namespace UserApi.Services
     public class UserService : IUserService
     {
         private readonly string _filePath = Path.Combine(Directory.GetCurrentDirectory(),"Data","users.json");
+        private readonly IMapper _mapper;
 
-        public List<User> GetUsers()
+        public UserService(IMapper mapper)
+        {
+            _mapper = mapper;
+        }
+        public List<User> GetAllUsers()
         {
             try
             {
@@ -32,7 +39,7 @@ namespace UserApi.Services
         {
             try
             {
-                var userList = GetUsers();
+                var userList = GetAllUsers();
                 var user = (userList?.FirstOrDefault(u => u.id == id)) ?? throw new Exception($"User with {id} not found.");
                 return user;
             }
@@ -43,19 +50,20 @@ namespace UserApi.Services
             }
         }
 
-        public ServiceResponse AddUser(User user)
+        public ServiceResponse AddUser(CreateUserDto dto)
         {
             var response = new ServiceResponse();
             try
             {
-                var users = GetUsers();
-
-                if (users.Any(u => u.id == user.id))
+                var users = GetAllUsers();
+                
+                if (users.Any(u => u.id == dto.id))
                 {
                     response.StatusCode = 400;
                     response.StatusMessage = "User already exists";
                     return response;
                 }
+                var user = _mapper.Map<User>(dto);
                 user.CreateOnDateTime = DateTime.Now;
                 users.Add(user);
 
@@ -77,34 +85,34 @@ namespace UserApi.Services
             return response;
         }
 
-        public ServiceResponse UpdateUser(int id, User updatedUser)
+        public ServiceResponse UpdateUser(int id, UpdateUserDto dto)
         { 
             var response = new ServiceResponse();
             try
             {
-                var users = GetUsers();
-                var existingUser = users.FirstOrDefault(u=>u.id == updatedUser.id);
+                var users = GetAllUsers();
+                var existingUser = users.FirstOrDefault(u=>u.id == dto.id);
                 if(existingUser == null)
                 {
                     response.StatusCode = 400;
                     response.StatusMessage = "User does not exists";
                     return response;
                 }
-                existingUser.firstName = updatedUser.firstName;
-                existingUser.lastName = updatedUser.lastName;
-                existingUser.dob = updatedUser.dob;
-                existingUser.email = updatedUser.email;
-                existingUser.city = updatedUser.city;
-                existingUser.phone = updatedUser.phone;
-                existingUser.alternatePhone = updatedUser.alternatePhone;
-                existingUser.status = updatedUser.status;
+                existingUser.firstName = dto.firstName;
+                existingUser.lastName = dto.lastName;
+                existingUser.dob = dto.dob;
+                existingUser.email = dto.email;
+                existingUser.city = dto.city;
+                existingUser.phone = dto.phone;
+                existingUser.alternatePhone = dto.alternatePhone;
+                existingUser.status = dto.status;
                 existingUser.ModifiedOndateTime = DateTime.Now;
 
                 File.WriteAllText(_filePath,JsonSerializer.Serialize(users, new JsonSerializerOptions{WriteIndented = true}));
 
                 response.StatusCode = 200;
                 response.StatusMessage = "User updated successfully";
-                response.Data = updatedUser;
+                response.Data = existingUser;
                 return response;
 
             }

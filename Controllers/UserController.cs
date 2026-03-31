@@ -7,27 +7,25 @@ using UserApi.Models;
 namespace UserApi.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/users")]
     public class UserController : ControllerBase
     {
         private readonly IUserService _userService;
-        private readonly IMapper _mapper;
+        
 
-        public UserController(IUserService userService, IMapper mapper)
+        public UserController(IUserService userService)
         {
             _userService = userService;
-            _mapper = mapper;
         }
-
-        [HttpGet("GetUsers")]
         ///<summary>
         ///Retrieves all users.
         ///</summary>
-        public ActionResult<IEnumerable<User>> GetUsers()
+        [HttpGet("GetAllUsers")]        
+        public ActionResult<IEnumerable<User>> GetAllUsers()
         {
             try
             {
-                var users = _userService.GetUsers();
+                var users = _userService.GetAllUsers();
                 return Ok(users);
             }
             catch (Exception ex)
@@ -36,10 +34,10 @@ namespace UserApi.Controllers
             }
         }
 
-        [HttpGet("GetuserByid/{id}")]
         ///<summary>
         ///Retrieves a user by ID.
-        ///</summary>        
+        ///</summary>  
+        [HttpGet("{id}")]              
         public ActionResult<User> GetUserById(int id)
         {
             try
@@ -58,10 +56,10 @@ namespace UserApi.Controllers
 
         }
 
-        [HttpPost("AddUser")]
         ///<summary>
         ///Creates a new user.
         ///</summary>
+        [HttpPost("AddUser")]        
         public ActionResult AddUser(CreateUserDto dto)
         {
             if (!ModelState.IsValid) 
@@ -69,8 +67,8 @@ namespace UserApi.Controllers
                 return BadRequest(ModelState);
             }                
 
-            var user = _mapper.Map<User>(dto);
-            var result = _userService.AddUser(user);
+            
+            var result = _userService.AddUser(dto);
 
             return StatusCode(result.StatusCode, new
             {
@@ -80,11 +78,11 @@ namespace UserApi.Controllers
             });
         }
 
-        [HttpPut("{id}")]
         ///<summary>
         ///Updates an existing user.
         ///</summary>
         ///<param name="id">User ID</param>
+        [HttpPut("{id}")]        
         public IActionResult UpdateUser(int id, UpdateUserDto dto)
         {
             if (!ModelState.IsValid)
@@ -92,8 +90,8 @@ namespace UserApi.Controllers
                 return BadRequest(ModelState);
             }
 
-            var user = _mapper.Map<User>(dto);
-            var result = _userService.UpdateUser(id, user);
+            var result = _userService.UpdateUser(id, dto);
+
             return StatusCode(result.StatusCode, new
             {
                 statusCode = result.StatusCode,
