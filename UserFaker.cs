@@ -15,7 +15,8 @@ public static class UserFaker
         .RuleFor(u=>u.alternatePhone, f=>f.Random.Bool()?f.Random.ReplaceNumbers("##########"):null)
         .RuleFor(u => u.city, f => f.Address.City())
         .RuleFor(u => u.state, f => f.Address.State())
-        .RuleFor(u => u.pincode, f => f.Random.ReplaceNumbers("######"));
+        .RuleFor(u => u.pincode, f => f.Random.ReplaceNumbers("######"))
+        .RuleFor(u => u.dob, DateTime.Now.AddYears(-18));
     }
     public static Faker<UpdateUserDto> GetUpdateUserFaker()
     {
@@ -29,7 +30,8 @@ public static class UserFaker
         .RuleFor(u=>u.alternatePhone, f=>f.Random.Bool()?f.Random.ReplaceNumbers("##########"):null)
         .RuleFor(u => u.city, f => f.Address.City())
         .RuleFor(u => u.state, f => f.Address.State())
-        .RuleFor(u => u.pincode, f => f.Random.ReplaceNumbers("######"));
+        .RuleFor(u => u.pincode, f => f.Random.ReplaceNumbers("######"))
+        .RuleFor(u => u.dob, DateTime.Now.AddYears(-18));
     }
     public static Faker<User> GetUserFaker()
     {
